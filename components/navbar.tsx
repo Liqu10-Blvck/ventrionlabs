@@ -1,108 +1,123 @@
 "use client"
 
 import { useState } from "react"
-import Image from "next/image"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { ThemeToggle } from "@/components/theme-toggle"
+import { VentrionLogo } from "@/components/ventrion-logo"
 import { Menu, X } from "lucide-react"
+import type { Locale } from "@/lib/i18n"
 
 type NavbarProps = {
-  ctaLabel: string
-  navLinks: Array<{ label: string; href: string }>
-  themeLabel: string
+  locale?: Locale
+  ctaLabel?: string
+  navLinks?: Array<{ label: string; href: string }>
+  themeLabel?: string
+  languageLabel?: string
 }
 
 const defaultNavLinks = [
+  { label: "Qué hacemos", href: "/es-cl#soluciones" },
+  { label: "Cómo trabajamos", href: "/es-cl#proceso" },
+  { label: "Tecnología", href: "/es-cl#tecnologia" },
   { label: "Nosotros", href: "/nosotros" },
-  { label: "Filosofía", href: "/filosofia" },
-  { label: "Casos de uso", href: "/casos-de-uso" },
-  { label: "Contacto", href: "/#contacto" },
 ]
 
 export function Navbar({
-  ctaLabel = "Contactar",
+  locale = "es-cl",
+  ctaLabel = "Conversar",
   navLinks = defaultNavLinks,
   themeLabel = "Tema",
-}: Partial<NavbarProps>) {
+  languageLabel = "Idioma",
+}: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false)
+  const homeHref = `/${locale}`
+  const contactHref = `/${locale}#contacto`
+  const alternateLocale: Locale = locale === "es-cl" ? "en" : "es-cl"
 
   return (
-    <header className="fixed top-0 z-50 w-full border-b border-border/60 bg-background/80 backdrop-blur-xl">
-      <nav className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-6">
-        <Link href="/" className="flex items-center">
-          <Image
-            src="/ventrionlabsblack.png"
-            alt="Ventrion Labs"
-            width={250}
-            height={80}
-            priority
-            sizes="(max-width: 768px) 160px, 250px"
-            className="block h-12 w-auto dark:hidden"
-          />
-          <Image
-            src="/ventrionlabswhite.png"
-            alt="Ventrion Labs"
-            width={250}
-            height={80}
-            sizes="(max-width: 768px) 160px, 250px"
-            priority
-            className="hidden h-12 w-auto dark:block"
-          />
+    <header className="sticky top-0 z-50 w-full border-b border-border bg-background/95 backdrop-blur-sm">
+      <nav
+        aria-label="Navegación principal"
+        className="mx-auto flex max-w-6xl items-center justify-between px-6 py-3.5"
+      >
+        <Link href={homeHref} aria-label="Ventrion Lab" className="flex items-center">
+          <VentrionLogo />
         </Link>
 
         <div className="hidden items-center gap-8 md:flex">
           {navLinks.map((link) => (
-            <a
+            <Link
               key={link.label}
               href={link.href}
               className="text-sm text-muted-foreground transition-colors hover:text-foreground"
             >
               {link.label}
-            </a>
+            </Link>
           ))}
         </div>
 
-        <div className="hidden items-center gap-3 md:flex">
+        <div className="hidden items-center gap-2 md:flex">
+          <Link
+            href={`/${alternateLocale}`}
+            aria-label={`${languageLabel}: ${alternateLocale === "en" ? "English" : "Español"}`}
+            className="inline-flex h-9 items-center rounded-sm border border-border px-2.5 font-mono text-xs uppercase tracking-wider text-muted-foreground transition-colors hover:border-foreground/30 hover:text-foreground"
+          >
+            {locale === "es-cl" ? "EN" : "ES"}
+          </Link>
           <ThemeToggle />
-          <Button size="sm" asChild>
-            <a href="#contacto">{ctaLabel}</a>
+          <Button size="sm" className="rounded-sm px-4" asChild>
+            <Link href={contactHref}>{ctaLabel}</Link>
           </Button>
         </div>
 
         <button
-          className="-mr-1 rounded-md p-1 text-foreground md:hidden"
+          type="button"
+          className="-mr-1 inline-flex size-9 items-center justify-center rounded-sm text-foreground md:hidden"
           onClick={() => setMobileOpen(!mobileOpen)}
+          aria-expanded={mobileOpen}
           aria-label={mobileOpen ? "Cerrar menú" : "Abrir menú"}
         >
-          {mobileOpen ? (
-            <X className="size-5" />
-          ) : (
-            <Menu className="size-5" />
-          )}
+          {mobileOpen ? <X className="size-5" /> : <Menu className="size-5" />}
         </button>
       </nav>
 
       {mobileOpen && (
-        <div className="border-t border-border bg-background px-5 pb-6 md:hidden sm:px-6">
-          <div className="flex flex-col gap-4 pt-4">
+        <div className="border-t border-border bg-background px-6 pb-6 md:hidden">
+          <div className="flex flex-col gap-3 pt-4">
             {navLinks.map((link) => (
-              <a
+              <Link
                 key={link.label}
                 href={link.href}
                 onClick={() => setMobileOpen(false)}
-                className="rounded-md py-1 text-sm text-muted-foreground transition-colors hover:text-foreground"
+                className="border-b border-border/60 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
               >
                 {link.label}
-              </a>
+              </Link>
             ))}
             <div className="flex items-center justify-between pt-2">
-              <span className="text-sm text-muted-foreground">{themeLabel}</span>
+              <span className="text-xs font-mono uppercase tracking-wider text-muted-foreground">
+                {languageLabel}
+              </span>
+              <Link
+                href={`/${alternateLocale}`}
+                onClick={() => setMobileOpen(false)}
+                className="inline-flex h-8 items-center rounded-sm border border-border px-3 font-mono text-xs uppercase tracking-wider text-foreground"
+              >
+                {locale === "es-cl" ? "Switch to EN" : "Cambiar a ES"}
+              </Link>
+            </div>
+            <div className="flex items-center justify-between pt-1">
+              <span className="text-xs font-mono uppercase tracking-wider text-muted-foreground">
+                {themeLabel}
+              </span>
               <ThemeToggle />
             </div>
-            <div className="flex flex-col gap-2 pt-2">
-              <Button size="sm" className="w-full" asChild>
-                <a href="#contacto">{ctaLabel}</a>
+            <div className="pt-2">
+              <Button size="sm" className="w-full rounded-sm" asChild>
+                <Link href={contactHref} onClick={() => setMobileOpen(false)}>
+                  {ctaLabel}
+                </Link>
               </Button>
             </div>
           </div>

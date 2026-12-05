@@ -1,6 +1,6 @@
-import Image from "next/image"
-import { Separator } from "@/components/ui/separator"
-import { withLocalePath, type Locale } from "@/lib/i18n"
+import Link from "next/link"
+import { VentrionMark } from "@/components/ventrion-logo"
+import type { Locale } from "@/lib/i18n"
 
 type FooterCopy = {
   company: string
@@ -8,9 +8,10 @@ type FooterCopy = {
   legal: string
   about: string
   philosophy: string
+  useCases: string
   build: string
   problem: string
-  products: string
+  process: string
   technology: string
   privacy: string
   terms: string
@@ -20,80 +21,69 @@ type FooterCopy = {
 }
 
 const defaultFooterCopy: FooterCopy = {
-  company: "Empresa",
-  sections: "Secciones",
+  company: "Estudio",
+  sections: "Índice",
   legal: "Legal",
   about: "Nosotros",
   philosophy: "Filosofía",
-  build: "Qué construimos",
-  problem: "Problema",
-  products: "Productos",
-  technology: "Tecnología",
+  useCases: "Casos de uso",
+  build: "Capacidades",
+  problem: "Diagnóstico",
+  process: "Proceso",
+  technology: "Ingeniería",
   privacy: "Privacidad",
   terms: "Términos",
   legalNotice: "Aviso legal",
   description:
-    "Sistemas de software modernos para empresas que necesitan flujos más claros, mejor ejecución y control operacional real.",
-  rights: "© 2026 Ventrion Labs. Todos los derechos reservados.",
+    "Estudio de ingeniería en Santiago de Chile: aplicaciones web y móviles, arquitectura de software y ordenamiento de procesos.",
+  rights: "© 2026 Ventrion Lab. Todos los derechos reservados.",
 }
 
 export function Footer({
   locale = "es-cl",
   copy = defaultFooterCopy,
 }: Partial<{ locale: Locale; copy: FooterCopy }>) {
+  const homePrefix = `/${locale}`
+
   const footerSections = [
     {
       title: copy.company,
       links: [
-        { label: copy.about, href: withLocalePath(locale, "/nosotros") },
-        { label: copy.philosophy, href: withLocalePath(locale, "/filosofia") },
+        { label: copy.about, href: "/nosotros" },
+        { label: copy.philosophy, href: "/filosofia" },
+        { label: copy.useCases, href: "/casos-de-uso" },
       ],
     },
     {
       title: copy.sections,
       links: [
-        { label: copy.build, href: "#soluciones" },
-        { label: copy.problem, href: "#problema" },
-        { label: copy.products, href: "#productos" },
-        { label: copy.technology, href: "#tecnologia" },
+        { label: copy.build, href: `${homePrefix}#soluciones` },
+        { label: copy.problem, href: `${homePrefix}#problema` },
+        { label: copy.process, href: `${homePrefix}#proceso` },
+        { label: copy.technology, href: `${homePrefix}#tecnologia` },
       ],
     },
     {
       title: copy.legal,
       links: [
-        { label: copy.privacy, href: withLocalePath(locale, "/privacidad") },
-        { label: copy.terms, href: withLocalePath(locale, "/terminos") },
-        { label: copy.legalNotice, href: withLocalePath(locale, "/aviso-legal") },
+        { label: copy.privacy, href: "/privacidad" },
+        { label: copy.terms, href: "/terminos" },
+        { label: copy.legalNotice, href: "/aviso-legal" },
       ],
     },
   ]
 
   return (
-    <footer className="border-t border-border bg-background px-6 py-12 sm:py-16">
+    <footer className="border-t border-border bg-background px-6 py-14 sm:py-16">
       <div className="mx-auto max-w-6xl">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div className="lg:col-span-1">
-            <div className="flex items-center gap-3">
-              <Image
-                src="/ventrionblack.png"
-                alt="Ventrion Labs"
-                width={48}
-                height={48}
-                sizes="48px"
-                className="block h-10 w-10 dark:hidden"
-              />
-              <Image
-                src="/ventrionwhite.png"
-                alt="Ventrion Labs"
-                width={48}
-                height={48}
-                sizes="48px"
-                className="hidden h-10 w-10 dark:block"
-              />
-              <span className="text-lg font-semibold tracking-tight text-foreground">
-                Ventrion Labs
+            <Link href={homePrefix} className="inline-flex items-center gap-3 text-foreground">
+              <VentrionMark className="h-8 w-auto shrink-0" />
+              <span className="text-base font-medium tracking-tight text-foreground">
+                Ventrion Lab
               </span>
-            </div>
+            </Link>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted-foreground">
               {copy.description}
             </p>
@@ -101,18 +91,18 @@ export function Footer({
 
           {footerSections.map((section) => (
             <nav key={section.title} aria-label={section.title}>
-              <h3 className="mb-4 text-sm font-semibold text-foreground">
+              <h3 className="mb-4 font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground">
                 {section.title}
               </h3>
-              <ul className="flex flex-col gap-3">
+              <ul className="flex flex-col gap-2.5">
                 {section.links.map((link) => (
                   <li key={link.label}>
-                    <a
+                    <Link
                       href={link.href}
-                      className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+                      className="text-sm text-foreground/80 transition-colors hover:text-foreground"
                     >
                       {link.label}
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -120,31 +110,30 @@ export function Footer({
           ))}
         </div>
 
-        <Separator className="my-8 bg-border sm:my-10" />
-
-        <div className="flex flex-col items-center justify-between gap-4 md:flex-row">
-          <p className="text-xs text-muted-foreground">
-            {copy.rights}
-          </p>
-          <div className="flex items-center gap-6">
-            <a
-              href="https://twitter.com"
-              className="text-xs text-muted-foreground transition-colors hover:text-foreground"
+        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-border pt-6 sm:flex-row sm:items-center">
+          <p className="font-mono text-xs text-muted-foreground">{copy.rights}</p>
+          <div className="flex items-center gap-4 font-mono text-xs text-muted-foreground">
+            <Link
+              href="/es-cl"
+              className={
+                locale === "es-cl"
+                  ? "text-foreground underline underline-offset-4"
+                  : "hover:text-foreground"
+              }
             >
-              Twitter
-            </a>
-            <a
-              href="https://linkedin.com"
-              className="text-xs text-muted-foreground transition-colors hover:text-foreground"
+              ES-CL
+            </Link>
+            <span aria-hidden="true">/</span>
+            <Link
+              href="/en"
+              className={
+                locale === "en"
+                  ? "text-foreground underline underline-offset-4"
+                  : "hover:text-foreground"
+              }
             >
-              LinkedIn
-            </a>
-            <a
-              href="https://github.com"
-              className="text-xs text-muted-foreground transition-colors hover:text-foreground"
-            >
-              GitHub
-            </a>
+              EN
+            </Link>
           </div>
         </div>
       </div>

@@ -5,10 +5,9 @@ import { HeroSection } from "@/components/hero-section"
 import { ProblemsSection } from "@/components/problems-section"
 import { WhatWeDoSection } from "@/components/what-we-do-section"
 import { HowWeWorkSection } from "@/components/how-we-work-section"
-import { ProductsSection } from "@/components/products-section"
 import { TrustSection } from "@/components/trust-section"
 import { TechnologySection } from "@/components/technology-section"
-import { FinalCtaSection } from "@/components/final-cta-section"
+import { ContactSection } from "@/components/contact-section"
 import { AnimatedSection } from "@/components/animated-section"
 import { Footer } from "@/components/footer"
 import { getLandingDictionary } from "@/lib/landing-dictionaries"
@@ -67,10 +66,10 @@ function buildStructuredData(locale: Locale) {
     "@graph": [
       {
         "@type": "Organization",
-        name: "Ventrion Labs",
+        name: "Ventrion Lab",
         url: siteUrl,
         logo: `${siteUrl}/ventrionblack.png`,
-        email: "contacto@ventrionlabs.cl",
+        email: "contacto@ventrionlab.cl",
         description: dict.metadata.description,
       },
       {
@@ -79,19 +78,19 @@ function buildStructuredData(locale: Locale) {
         url: pageUrl,
         isPartOf: {
           "@type": "WebSite",
-          name: "Ventrion Labs",
+          name: "Ventrion Lab",
           url: siteUrl,
         },
         about: {
           "@type": "Organization",
-          name: "Ventrion Labs",
+          name: "Ventrion Lab",
         },
         description: dict.metadata.description,
         inLanguage: dict.metadata.language,
       },
       {
         "@type": "WebSite",
-        name: "Ventrion Labs",
+        name: "Ventrion Lab",
         url: siteUrl,
         inLanguage: dict.metadata.language,
         description: dict.metadata.description,
@@ -117,14 +116,14 @@ export default async function LocalizedHome({ params }: PageProps) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
       <Navbar
+        locale={locale}
         ctaLabel={dict.navbar.cta}
         navLinks={dict.navbar.links}
         themeLabel={dict.navbar.theme}
+        languageLabel={dict.navbar.languageLabel}
       />
       <main>
-        <AnimatedSection animationClassName="animate-fade-in">
-          <HeroSection {...dict.hero} />
-        </AnimatedSection>
+        <HeroSection {...dict.hero} />
 
         <AnimatedSection>
           <WhatWeDoSection {...dict.whatWeBuild} />
@@ -143,21 +142,10 @@ export default async function LocalizedHome({ params }: PageProps) {
         </AnimatedSection>
 
         <AnimatedSection>
-          <ProductsSection locale={locale} copy={dict.products} />
+          <TrustSection {...dict.whyVentrion} />
         </AnimatedSection>
 
-        <AnimatedSection>
-          <TrustSection
-            eyebrow={dict.whyVentrion.eyebrow}
-            title={dict.whyVentrion.title}
-            description={dict.whyVentrion.description}
-            items={dict.whyVentrion.items}
-          />
-        </AnimatedSection>
-
-        <AnimatedSection>
-          <FinalCtaSection {...dict.cta} />
-        </AnimatedSection>
+        <ContactSection copy={dict.contact} />
       </main>
       <Footer locale={locale} copy={dict.footer} />
     </div>

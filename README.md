@@ -1,16 +1,16 @@
 <p align="center">
-  <img src="public/ventrionlabswhite.png" alt="Ventrion Labs" width="420" />
+  <img src="public/ventrionlabswhite.png" alt="Ventrion Lab" width="420" />
 </p>
 
-# Ventrion Labs
+# Ventrion Lab
 
-Ventrion Labs construye infraestructura digital para empresas que necesitan operar con más claridad, más control y menos fricción.
+Ventrion Lab construye infraestructura digital para empresas que necesitan operar con más claridad, más control y menos fricción.
 
 Este repositorio contiene la landing institucional de la marca, diseñada para presentar su propuesta, comunicar su enfoque y convertir visitas en conversaciones comerciales.
 
 ## La marca
 
-Ventrion Labs se posiciona como un partner técnico para negocios reales: empresas donde la operación diaria importa, donde los procesos deben sostenerse y donde el software tiene que resolver problemas concretos, no solo verse bien.
+Ventrion Lab se posiciona como un partner técnico para negocios reales: empresas donde la operación diaria importa, donde los procesos deben sostenerse y donde el software tiene que resolver problemas concretos, no solo verse bien.
 
 La narrativa del sitio está construida sobre tres ideas centrales:
 
@@ -22,7 +22,7 @@ La narrativa del sitio está construida sobre tres ideas centrales:
 
 La landing fue estructurada para explicar con claridad:
 
-- qué problemas resuelve Ventrion Labs
+- qué problemas resuelve Ventrion Lab
 - cómo piensa y cómo trabaja
 - qué tipo de soluciones y productos puede desarrollar
 - cómo iniciar una conversación comercial con la marca
@@ -55,7 +55,7 @@ Desde el footer se enlazan páginas editoriales pensadas para dar más profundid
 
 ## Dirección visual
 
-El sitio utiliza los assets oficiales de Ventrion Labs integrados desde `public/`, incluyendo isotipo y logotipo en variantes para fondos claros y oscuros.
+El sitio utiliza los assets oficiales de Ventrion Lab integrados desde `public/`, incluyendo isotipo y logotipo en variantes para fondos claros y oscuros.
 
 La experiencia visual busca transmitir:
 
@@ -83,7 +83,7 @@ En la etapa actual, la infraestructura quedó preparada para que los mensajes pu
 
 ## Objetivo del proyecto
 
-Más que una landing genérica, este sitio busca dejar una primera impresión clara sobre cómo opera Ventrion Labs:
+Más que una landing genérica, este sitio busca dejar una primera impresión clara sobre cómo opera Ventrion Lab:
 
 - con foco en negocio real
 - con criterio técnico
@@ -99,5 +99,5 @@ Si necesitas preparar el proyecto localmente o desplegarlo, puedes revisar:
 
 ---
 
-**Ventrion Labs**  
+**Ventrion Lab**  
 Software para la Excelencia Operativa

@@ -4,14 +4,14 @@ import { SitePageShell } from "@/components/site-page-shell"
 export const metadata: Metadata = {
   title: "Casos de uso",
   description:
-    "Escenarios típicos donde Ventrion Labs aporta valor: sistemas internos, automatización y productos para operaciones reales.",
+    "Escenarios típicos donde Ventrion Lab aporta valor: sistemas internos, automatización y plataformas operativas.",
   alternates: {
     canonical: "/casos-de-uso",
   },
   openGraph: {
-    title: "Casos de uso | Ventrion Labs",
+    title: "Casos de uso | Ventrion Lab",
     description:
-      "Escenarios típicos donde Ventrion Labs aporta valor: sistemas internos, automatización y productos para operaciones reales.",
+      "Escenarios típicos donde Ventrion Lab aporta valor: sistemas internos, automatización y plataformas operativas.",
     url: "/casos-de-uso",
   },
 }

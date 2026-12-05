@@ -4,14 +4,14 @@ import { SitePageShell } from "@/components/site-page-shell"
 export const metadata: Metadata = {
   title: "Filosofía",
   description:
-    "La filosofía de trabajo de Ventrion Labs: software sobrio, decisiones claras y foco en impacto operacional.",
+    "La filosofía de trabajo de Ventrion Lab: software sobrio, decisiones claras y foco en impacto operacional.",
   alternates: {
     canonical: "/filosofia",
   },
   openGraph: {
-    title: "Filosofía | Ventrion Labs",
+    title: "Filosofía | Ventrion Lab",
     description:
-      "La filosofía de trabajo de Ventrion Labs: software sobrio, decisiones claras y foco en impacto operacional.",
+      "La filosofía de trabajo de Ventrion Lab: software sobrio, decisiones claras y foco en impacto operacional.",
     url: "/filosofia",
   },
 }

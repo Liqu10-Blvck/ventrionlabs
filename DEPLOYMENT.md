@@ -1,4 +1,4 @@
-# Guía de Despliegue - Ventrion Labs
+# Guía de Despliegue - Ventrion Lab
 
 ## Pre-requisitos
 
@@ -26,7 +26,7 @@ vercel --prod
 1. Sube el proyecto a GitHub
 2. Importa el repositorio en [vercel.com](https://vercel.com)
 3. Configura las variables de entorno:
-   - `SITE_URL`: https://ventrionlabs.cl
+   - `SITE_URL`: https://ventrionlab.cl
    - `GOOGLE_SITE_VERIFICATION`: (opcional)
    - `PUBLIC_LANDING_API_BASE_URL`: (opcional)
 4. Despliega automáticamente
@@ -48,8 +48,8 @@ pnpm build
 Crea un archivo `.env.production`:
 
 ```bash
-SITE_URL=https://ventrionlabs.cl
-PUBLIC_LANDING_API_BASE_URL=https://api.ventrionlabs.cl
+SITE_URL=https://ventrionlab.cl
+PUBLIC_LANDING_API_BASE_URL=https://api.ventrionlab.cl
 GOOGLE_SITE_VERIFICATION=tu_token_aqui
 ```
 
@@ -67,7 +67,7 @@ El servidor correrá en el puerto 3000 por defecto.
 ```nginx
 server {
     listen 80;
-    server_name ventrionlabs.cl www.ventrionlabs.cl;
+    server_name ventrionlab.cl www.ventrionlab.cl;
 
     location / {
         proxy_pass http://localhost:3000;
@@ -141,8 +141,8 @@ services:
     ports:
       - "3000:3000"
     environment:
-      - SITE_URL=https://ventrionlabs.cl
-      - PUBLIC_LANDING_API_BASE_URL=https://api.ventrionlabs.cl
+      - SITE_URL=https://ventrionlab.cl
+      - PUBLIC_LANDING_API_BASE_URL=https://api.ventrionlab.cl
     restart: unless-stopped
 ```
 
@@ -198,4 +198,4 @@ systemctl restart ventrionlabs
 
 ## Soporte
 
-Para problemas de despliegue, contactar: contacto@ventrionlabs.cl
+Para problemas de despliegue, contactar: contacto@ventrionlab.cl

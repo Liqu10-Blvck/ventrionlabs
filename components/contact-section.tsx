@@ -1,9 +1,10 @@
 "use client"
 
-import { useState } from "react"
+import { useMemo, useState } from "react"
 import { z } from "zod"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm } from "react-hook-form"
+import { AlertCircle, ArrowUpRight, CheckCircle2 } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -17,18 +18,29 @@ import {
   FormMessage,
 } from "@/components/ui/form"
 import { toast } from "@/hooks/use-toast"
+import type { ContactCopy } from "@/lib/landing-dictionaries"
 
-const contactSchema = z.object({
-  fullName: z.string().min(2, "Ingresa tu nombre"),
-  email: z.string().email("Ingresa un email válido"),
-  company: z.string().optional(),
-  message: z.string().min(10, "Cuéntanos un poco más"),
-})
+type ContactFormValues = {
+  fullName: string
+  email: string
+  company?: string
+  message: string
+}
 
-type ContactFormValues = z.infer<typeof contactSchema>
-
-export function ContactSection() {
+export function ContactSection({ copy }: { copy: ContactCopy }) {
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const [submitted, setSubmitted] = useState(false)
+
+  const contactSchema = useMemo(
+    () =>
+      z.object({
+        fullName: z.string().trim().min(2, copy.validationName),
+        email: z.string().trim().email(copy.validationEmail),
+        company: z.string().trim().optional(),
+        message: z.string().trim().min(10, copy.validationMessage),
+      }),
+    [copy.validationEmail, copy.validationMessage, copy.validationName],
+  )
 
   const form = useForm<ContactFormValues>({
     resolver: zodResolver(contactSchema),
@@ -42,6 +54,7 @@ export function ContactSection() {
 
   async function onSubmit(values: ContactFormValues) {
     setIsSubmitting(true)
+    setSubmitted(false)
 
     try {
       const res = await fetch("/api/contact", {
@@ -58,15 +71,16 @@ export function ContactSection() {
         throw new Error(text || `Error ${res.status}`)
       }
 
+      setSubmitted(true)
       toast({
-        title: "Mensaje enviado",
-        description: "Te contactaremos pronto.",
+        title: copy.toastSuccessTitle,
+        description: copy.toastSuccessDescription,
       })
       form.reset()
-    } catch (error) {
+    } catch {
       toast({
-        title: "No se pudo enviar",
-        description: error instanceof Error ? error.message : "Intenta nuevamente.",
+        title: copy.toastErrorTitle,
+        description: copy.toastErrorFallback,
         variant: "destructive",
       })
     } finally {
@@ -75,134 +89,186 @@ export function ContactSection() {
   }
 
   return (
-    <section id="contacto" className="px-6 py-20 sm:py-24 md:py-32">
-      <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-2 lg:gap-16">
-        <div>
-          <p className="mb-3 text-sm font-medium uppercase tracking-widest text-muted-foreground">
-            Contacto
+    <section id="contacto" className="border-t border-border px-6 py-20 sm:py-24 md:py-28">
+      <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-12 lg:gap-16">
+        <div className="lg:col-span-5">
+          <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">
+            {copy.eyebrow}
           </p>
-          <h2 className="text-balance text-2xl font-semibold tracking-tight text-foreground sm:text-3xl md:text-4xl">
-            Hablemos de tu operación
+          <h2 className="mt-4 text-balance text-3xl font-medium leading-tight tracking-[-0.025em] text-foreground sm:text-4xl">
+            {copy.title}
           </h2>
-          <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-            Cuéntanos qué estás intentando ordenar, digitalizar o escalar. Te
-            responderemos con una conversación inicial y un siguiente paso claro.
+          <p className="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
+            {copy.description}
           </p>
 
-          <div className="futuristic-panel mt-8 overflow-hidden rounded-2xl border border-border bg-background/70 shadow-sm sm:mt-10">
-            <div className="grid gap-1 px-5 py-4 sm:px-6 sm:py-5">
-              <p className="text-xs font-medium uppercase tracking-widest text-muted-foreground">
-                Información
-              </p>
-              <p className="text-sm text-muted-foreground">
-                Respuesta inicial dentro de 1 día hábil.
-              </p>
+          <dl className="editorial-rule mt-10 divide-y divide-border border-y border-border">
+            <div className="py-4">
+              <dt className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
+                {copy.directLabel}
+              </dt>
+              <dd className="mt-1.5 text-sm text-foreground">{copy.responseSla}</dd>
             </div>
-            <div className="grid divide-y divide-border">
-              <div className="px-5 py-4 sm:px-6">
-                <p className="text-sm font-medium text-foreground">Email</p>
-                <p className="mt-1 text-sm text-muted-foreground">
-                  Disponible por formulario y configuración de correo transaccional
-                </p>
-              </div>
-              <div className="px-5 py-4 sm:px-6">
-                <p className="text-sm font-medium text-foreground">Horario</p>
-                <p className="mt-1 text-sm text-muted-foreground">
-                  Lunes a viernes, 09:00 – 18:00
-                </p>
-              </div>
+            <div className="py-4">
+              <dt className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
+                {copy.emailLabel}
+              </dt>
+              <dd className="mt-1.5">
+                <a
+                  href={`mailto:${copy.emailValue}`}
+                  className="inline-flex items-center gap-1 font-mono text-sm text-foreground underline-offset-4 hover:underline"
+                >
+                  {copy.emailValue}
+                  <ArrowUpRight className="size-3.5 text-muted-foreground" />
+                </a>
+              </dd>
             </div>
-          </div>
+            <div className="py-4">
+              <dt className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
+                {copy.locationLabel}
+              </dt>
+              <dd className="mt-1.5 text-sm text-foreground">{copy.locationValue}</dd>
+            </div>
+            <div className="py-4">
+              <dt className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
+                {copy.scheduleLabel}
+              </dt>
+              <dd className="mt-1.5 text-sm text-foreground">{copy.scheduleValue}</dd>
+            </div>
+          </dl>
         </div>
 
-        <div className="futuristic-panel animate-pulse-glow rounded-2xl border border-border bg-background/70 p-5 shadow-sm sm:p-6">
-          <Form {...form}>
-            <form
-              onSubmit={form.handleSubmit(onSubmit)}
-              className="grid gap-5"
-            >
-              <div className="grid gap-5 sm:grid-cols-2">
-                <FormField
-                  control={form.control}
-                  name="fullName"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Nombre</FormLabel>
-                      <FormControl>
-                        <Input autoComplete="name" placeholder="Tu nombre" {...field} />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
+        <div className="lg:col-span-7">
+          <div className="editorial-rule border border-border bg-card p-6 sm:p-8">
+            {submitted ? (
+              <div
+                role="status"
+                className="mb-6 flex items-start gap-3 border border-border bg-secondary/60 px-4 py-3 text-sm text-foreground"
+              >
+                <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-foreground" aria-hidden="true" />
+                <div>
+                  <p className="font-medium">{copy.toastSuccessTitle}</p>
+                  <p className="mt-0.5 text-muted-foreground">{copy.toastSuccessDescription}</p>
+                </div>
+              </div>
+            ) : null}
+
+            <Form {...form}>
+              <form onSubmit={form.handleSubmit(onSubmit)} className="grid gap-5" noValidate>
+                <div className="grid gap-5 sm:grid-cols-2">
+                  <FormField
+                    control={form.control}
+                    name="fullName"
+                    render={({ field, fieldState }) => (
+                      <FormItem>
+                        <FormLabel className="text-xs font-mono uppercase tracking-wider text-muted-foreground">
+                          {copy.nameLabel}
+                        </FormLabel>
+                        <FormControl>
+                          <Input
+                            autoComplete="name"
+                            placeholder={copy.namePlaceholder}
+                            className="rounded-sm border-input bg-background"
+                            {...field}
+                          />
+                        </FormControl>
+                        {fieldState.error ? (
+                          <div className="flex items-center gap-1.5 text-xs text-destructive">
+                            <AlertCircle className="size-3.5 shrink-0" aria-hidden="true" />
+                            <FormMessage />
+                          </div>
+                        ) : null}
+                      </FormItem>
+                    )}
+                  />
+
+                  <FormField
+                    control={form.control}
+                    name="email"
+                    render={({ field, fieldState }) => (
+                      <FormItem>
+                        <FormLabel className="text-xs font-mono uppercase tracking-wider text-muted-foreground">
+                          {copy.emailFieldLabel}
+                        </FormLabel>
+                        <FormControl>
+                          <Input
+                            type="email"
+                            autoComplete="email"
+                            placeholder={copy.emailFieldPlaceholder}
+                            className="rounded-sm border-input bg-background"
+                            {...field}
+                          />
+                        </FormControl>
+                        {fieldState.error ? (
+                          <div className="flex items-center gap-1.5 text-xs text-destructive">
+                            <AlertCircle className="size-3.5 shrink-0" aria-hidden="true" />
+                            <FormMessage />
+                          </div>
+                        ) : null}
+                      </FormItem>
+                    )}
+                  />
+                </div>
 
                 <FormField
                   control={form.control}
-                  name="email"
+                  name="company"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Email</FormLabel>
+                      <FormLabel className="text-xs font-mono uppercase tracking-wider text-muted-foreground">
+                        {copy.companyLabel}
+                      </FormLabel>
                       <FormControl>
                         <Input
-                          type="email"
-                          autoComplete="email"
-                          placeholder="tu@email.com"
+                          autoComplete="organization"
+                          placeholder={copy.companyPlaceholder}
+                          className="rounded-sm border-input bg-background"
                           {...field}
                         />
                       </FormControl>
-                      <FormMessage />
                     </FormItem>
                   )}
                 />
-              </div>
 
-              <FormField
-                control={form.control}
-                name="company"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Empresa (opcional)</FormLabel>
-                    <FormControl>
-                      <Input autoComplete="organization" placeholder="Tu empresa" {...field} value={field.value ?? ""} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
+                <FormField
+                  control={form.control}
+                  name="message"
+                  render={({ field, fieldState }) => (
+                    <FormItem>
+                      <FormLabel className="text-xs font-mono uppercase tracking-wider text-muted-foreground">
+                        {copy.messageLabel}
+                      </FormLabel>
+                      <FormControl>
+                        <Textarea
+                          rows={5}
+                          placeholder={copy.messagePlaceholder}
+                          className="rounded-sm border-input bg-background"
+                          {...field}
+                        />
+                      </FormControl>
+                      {fieldState.error ? (
+                        <div className="flex items-center gap-1.5 text-xs text-destructive">
+                          <AlertCircle className="size-3.5 shrink-0" aria-hidden="true" />
+                          <FormMessage />
+                        </div>
+                      ) : null}
+                    </FormItem>
+                  )}
+                />
 
-              <FormField
-                control={form.control}
-                name="message"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Mensaje</FormLabel>
-                    <FormControl>
-                      <Textarea
-                        placeholder="Cuéntanos sobre tu operación y objetivos"
-                        rows={6}
-                        {...field}
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-
-              <div className="grid gap-3 sm:flex sm:items-center sm:justify-between">
-                <p className="text-xs leading-relaxed text-muted-foreground">
-                  Al enviar este formulario aceptas ser contactado por nuestro equipo para continuar la conversación.
-                </p>
-                <Button
-                  type="submit"
-                  size="lg"
-                  disabled={isSubmitting}
-                  className="motion-safe-lift w-full sm:w-auto"
-                >
-                  {isSubmitting ? "Enviando..." : "Solicitar conversación"}
-                </Button>
-              </div>
-            </form>
-          </Form>
+                <div className="pt-1">
+                  <Button
+                    type="submit"
+                    size="lg"
+                    disabled={isSubmitting}
+                    className="w-full rounded-sm sm:w-auto sm:px-8"
+                  >
+                    {isSubmitting ? copy.submitLoading : copy.submitIdle}
+                  </Button>
+                </div>
+              </form>
+            </Form>
+          </div>
         </div>
       </div>
     </section>

@@ -20,19 +20,19 @@ const jetbrainsMono = JetBrains_Mono({
 })
 
 const siteUrl = getSiteUrl()
-const defaultTitle = "Ventrion Labs | Software para la excelencia operativa"
+const defaultTitle = "Ventrion Lab | Ingeniería de software, arquitectura y procesos"
 const defaultDescription =
-  "Ventrion Labs diseña software, sistemas internos y productos digitales para ordenar procesos, mejorar control operacional y escalar negocios reales."
+  "Ventrion Lab diseña y construye aplicaciones web y móviles, arquitectura de software y soluciones para ordenar procesos informáticos y operativos en empresas."
 const defaultOgImage = `${siteUrl}/ventrionlabsblack.png`
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
     default: defaultTitle,
-    template: "%s | Ventrion Labs",
+    template: "%s | Ventrion Lab",
   },
   description: defaultDescription,
-  applicationName: "Ventrion Labs",
+  applicationName: "Ventrion Lab",
   category: "technology",
   referrer: "origin-when-cross-origin",
   alternates: {
@@ -54,13 +54,13 @@ export const metadata: Metadata = {
     type: "website",
     locale: "es_CL",
     url: siteUrl,
-    siteName: "Ventrion Labs",
+    siteName: "Ventrion Lab",
     title: defaultTitle,
     description: defaultDescription,
     images: [
       {
         url: defaultOgImage,
-        alt: "Ventrion Labs",
+        alt: "Ventrion Lab",
       },
     ],
   },
@@ -84,7 +84,11 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#FFFFFF",
+  colorScheme: "light dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#F7F6F2" },
+    { media: "(prefers-color-scheme: dark)", color: "#111110" },
+  ],
 }
 
 export default function RootLayout({
@@ -97,7 +101,7 @@ export default function RootLayout({
       <body
         className={`${inter.variable} ${jetbrainsMono.variable} font-sans antialiased`}
       >
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+        <ThemeProvider attribute="class" defaultTheme="light" enableSystem>
           <ScrollToTopOnLoad />
           {children}
           <Toaster />

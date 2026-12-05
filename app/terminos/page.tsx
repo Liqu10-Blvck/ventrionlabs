@@ -4,14 +4,14 @@ import { SitePageShell } from "@/components/site-page-shell"
 export const metadata: Metadata = {
   title: "Términos del sitio",
   description:
-    "Términos generales de uso del sitio web de Ventrion Labs.",
+    "Términos generales de uso del sitio web de Ventrion Lab.",
   alternates: {
     canonical: "/terminos",
   },
   openGraph: {
-    title: "Términos del sitio | Ventrion Labs",
+    title: "Términos del sitio | Ventrion Lab",
     description:
-      "Términos generales de uso del sitio web de Ventrion Labs.",
+      "Términos generales de uso del sitio web de Ventrion Lab.",
     url: "/terminos",
   },
 }
@@ -21,12 +21,12 @@ export default function TerminosPage() {
     <SitePageShell
       eyebrow="Legal"
       title="Términos generales del sitio"
-      description="Estos términos regulan el uso informativo del sitio web de Ventrion Labs. No constituyen, por sí solos, una oferta contractual de servicios ni reemplazan propuestas o acuerdos específicos."
+      description="Estos términos regulan el uso informativo del sitio web de Ventrion Lab. No constituyen, por sí solos, una oferta contractual de servicios ni reemplazan propuestas o acuerdos específicos."
       sections={[
         {
           title: "Uso del contenido",
           content: [
-            "La información publicada en este sitio tiene carácter referencial y busca describir el enfoque, capacidades y servicios de Ventrion Labs.",
+            "La información publicada en este sitio tiene carácter referencial y busca describir el enfoque, capacidades y servicios de Ventrion Lab.",
             "Puedes navegar y consultar el contenido para fines informativos, pero no reproducirlo o reutilizarlo de forma engañosa o contraria a derecho.",
           ],
         },
@@ -41,7 +41,7 @@ export default function TerminosPage() {
           title: "Disponibilidad del sitio",
           content: [
             "Buscamos mantener este sitio disponible y actualizado, pero no garantizamos ausencia total de interrupciones, errores o cambios de contenido.",
-            "Ventrion Labs puede modificar la información publicada cuando lo estime necesario para reflejar su operación real.",
+            "Ventrion Lab puede modificar la información publicada cuando lo estime necesario para reflejar su operación vigente.",
           ],
         },
       ]}

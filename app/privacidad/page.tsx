@@ -4,14 +4,14 @@ import { SitePageShell } from "@/components/site-page-shell"
 export const metadata: Metadata = {
   title: "Privacidad",
   description:
-    "Política de privacidad del sitio de Ventrion Labs respecto de los datos enviados a través del formulario de contacto.",
+    "Política de privacidad del sitio de Ventrion Lab respecto de los datos enviados a través del formulario de contacto.",
   alternates: {
     canonical: "/privacidad",
   },
   openGraph: {
-    title: "Privacidad | Ventrion Labs",
+    title: "Privacidad | Ventrion Lab",
     description:
-      "Política de privacidad del sitio de Ventrion Labs respecto de los datos enviados a través del formulario de contacto.",
+      "Política de privacidad del sitio de Ventrion Lab respecto de los datos enviados a través del formulario de contacto.",
     url: "/privacidad",
   },
 }
@@ -21,7 +21,7 @@ export default function PrivacidadPage() {
     <SitePageShell
       eyebrow="Legal"
       title="Política de privacidad del sitio"
-      description="Esta política aplica al uso del sitio web de Ventrion Labs y, en particular, a la información que una persona envía voluntariamente mediante el formulario de contacto."
+      description="Esta política aplica al uso del sitio web de Ventrion Lab y, en particular, a la información que una persona envía voluntariamente mediante el formulario de contacto."
       sections={[
         {
           title: "Qué datos recopilamos",
@@ -33,7 +33,7 @@ export default function PrivacidadPage() {
         {
           title: "Para qué usamos esa información",
           content: [
-            "Usamos la información exclusivamente para responder consultas, evaluar necesidades iniciales y mantener comunicación relacionada con los servicios de Ventrion Labs.",
+            "Usamos la información exclusivamente para responder consultas, evaluar necesidades iniciales y mantener comunicación relacionada con los servicios de Ventrion Lab.",
             "No vendemos ni cedemos esos datos a terceros con fines publicitarios.",
           ],
         },
@@ -41,7 +41,7 @@ export default function PrivacidadPage() {
           title: "Conservación y contacto",
           content: [
             "Conservamos la información solo durante el tiempo razonablemente necesario para gestionar la conversación iniciada o cumplir obligaciones aplicables.",
-            "Si deseas solicitar actualización o eliminación de tus datos de contacto, puedes escribir a contacto@ventrionlabs.cl.",
+            "Si deseas solicitar actualización o eliminación de tus datos de contacto, puedes escribir a contacto@ventrionlab.cl.",
           ],
         },
       ]}

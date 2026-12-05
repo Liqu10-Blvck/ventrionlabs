@@ -21,63 +21,55 @@ export function SitePageShell({
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Navbar />
-      <main className="px-6 pb-24 pt-28 sm:pt-32 md:pt-40">
+      <main className="px-6 pb-24 pt-16 sm:pt-20 md:pt-24">
         <div className="mx-auto max-w-4xl">
           <div className="max-w-3xl">
-            <p className="mb-3 text-sm font-medium uppercase tracking-[0.24em] text-muted-foreground">
+            <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">
               {eyebrow}
             </p>
-            <h1 className="text-balance text-3xl font-semibold tracking-tight text-foreground sm:text-4xl md:text-5xl">
+            <h1 className="mt-4 text-balance text-3xl font-medium leading-tight tracking-[-0.03em] text-foreground sm:text-5xl">
               {title}
             </h1>
-            <p className="mt-6 text-base leading-relaxed text-muted-foreground sm:text-lg">
+            <p className="mt-5 text-base leading-relaxed text-muted-foreground sm:text-lg">
               {description}
             </p>
           </div>
 
-          <div className="mt-14 h-px w-full bg-border" />
-
-          <div className="mt-12 grid gap-12">
-            {sections.map((section, index) => (
-              <section key={section.title} className="grid gap-5">
-                <div className="grid gap-3">
-                  <span className="text-xs font-medium uppercase tracking-[0.22em] text-muted-foreground">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <h2 className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
-                    {section.title}
-                  </h2>
-                </div>
+          <div className="editorial-rule mt-14 divide-y divide-border border-y border-border">
+            {sections.map((section) => (
+              <section key={section.title} className="grid gap-4 py-10">
+                <h2 className="text-xl font-medium tracking-[-0.02em] text-foreground sm:text-2xl">
+                  {section.title}
+                </h2>
                 <div className="grid gap-4">
                   {section.content.map((paragraph) => (
                     <p
                       key={paragraph}
-                      className="max-w-3xl text-sm leading-relaxed text-muted-foreground sm:text-base"
+                      className="max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base"
                     >
                       {paragraph}
                     </p>
                   ))}
                 </div>
-                {index < sections.length - 1 ? <div className="mt-2 h-px w-full bg-border/70" /> : null}
               </section>
             ))}
           </div>
 
-          <div className="mt-16 border-t border-border pt-8">
+          <div className="mt-12">
             <div className="max-w-2xl">
               <p className="text-sm leading-relaxed text-muted-foreground">
                 Si quieres conversar sobre un sistema interno, una automatización o un producto para tu operación, podemos ayudarte a definir el siguiente paso con claridad.
               </p>
               <div className="mt-5 flex flex-wrap items-center gap-3">
                 <Link
-                  href="/#contacto"
-                  className="inline-flex items-center justify-center rounded-md bg-foreground px-4 py-2 text-sm font-medium text-background transition-colors hover:bg-foreground/90"
+                  href="/es-cl#contacto"
+                  className="inline-flex items-center justify-center rounded-sm bg-foreground px-4 py-2 text-sm font-medium text-background transition-colors hover:bg-foreground/90"
                 >
-                  Hablar con Ventrion Labs
+                  Hablar con Ventrion Lab
                 </Link>
                 <Link
-                  href="/"
-                  className="inline-flex items-center justify-center rounded-md border border-border px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-secondary"
+                  href="/es-cl"
+                  className="inline-flex items-center justify-center rounded-sm border border-border px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-secondary"
                 >
                   Volver al inicio
                 </Link>

@@ -1,7 +1,3 @@
-import { CheckCircle2, FileText, GitBranch, Shield } from "lucide-react"
-
-const trustIcons = [FileText, GitBranch, Shield, CheckCircle2] as const
-
 type TrustSectionProps = {
   eyebrow: string
   title: string
@@ -9,45 +5,40 @@ type TrustSectionProps = {
   items: Array<{ title: string; description: string }>
 }
 
-export function TrustSection({ eyebrow, title, description, items }: TrustSectionProps) {
-  const trustSignals = items.map((item, index) => ({
-    ...item,
-    icon: trustIcons[index] ?? FileText,
-  }))
-
+export function TrustSection({
+  eyebrow,
+  title,
+  description,
+  items,
+}: TrustSectionProps) {
   return (
-    <section id="why-ventrion" className="px-6 py-20 sm:py-24 md:py-32">
-      <div className="mx-auto max-w-6xl">
-        <div className="mb-10 flex flex-col items-center text-center sm:mb-16">
-          <p className="mb-3 text-sm font-medium uppercase tracking-[0.24em] text-muted-foreground dark:text-white/45">
+    <section id="why-ventrion" className="px-6 py-20 sm:py-24 md:py-28">
+      <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-12 lg:gap-16">
+        <div className="lg:col-span-5">
+          <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">
             {eyebrow}
           </p>
-          <h2 className="max-w-4xl text-balance text-3xl font-semibold tracking-tight text-foreground dark:text-white sm:text-4xl md:text-5xl">
+          <h2 className="mt-4 text-balance text-3xl font-medium leading-tight tracking-[-0.025em] text-foreground sm:text-4xl">
             {title}
           </h2>
-          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground dark:text-white/60 sm:text-base">
+          <p className="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
             {description}
           </p>
         </div>
 
-        <div className="grid gap-4 sm:gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {trustSignals.map((signal, index) => {
-            const Icon = signal.icon
-            return (
-            <div
-              key={signal.title}
-              className="futuristic-panel motion-safe-lift rounded-2xl border border-border bg-card/80 px-5 py-6 shadow-sm transition-all duration-300 hover:border-foreground/15 hover:bg-card hover:shadow-2xl hover:shadow-black/8 dark:border-white/10 dark:bg-white/3 dark:hover:border-white/20 dark:hover:bg-white/5 dark:hover:shadow-black/20"
-              style={{ animationDelay: `${index * 110}ms` }}
-            >
-              <div className="mb-4 flex size-10 items-center justify-center rounded-lg border border-border bg-secondary text-foreground dark:border-white/10 dark:bg-white/4 dark:text-white">
-                <Icon className="size-5" />
+        <div className="lg:col-span-7">
+          <dl className="editorial-rule divide-y divide-border border-y border-border">
+            {items.map((signal) => (
+              <div key={signal.title} className="py-6">
+                <dt className="text-base font-medium tracking-tight text-foreground">
+                  {signal.title}
+                </dt>
+                <dd className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  {signal.description}
+                </dd>
               </div>
-              <h3 className="text-base font-semibold text-foreground dark:text-white">{signal.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground dark:text-white/60">
-                {signal.description}
-              </p>
-            </div>
-          )})}
+            ))}
+          </dl>
         </div>
       </div>
     </section>

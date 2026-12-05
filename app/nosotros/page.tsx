@@ -4,14 +4,14 @@ import { SitePageShell } from "@/components/site-page-shell"
 export const metadata: Metadata = {
   title: "Nosotros",
   description:
-    "Conoce a Ventrion Labs, nuestro enfoque de trabajo y cómo construimos infraestructura digital para empresas en crecimiento.",
+    "Conoce a Ventrion Lab, nuestro enfoque de trabajo y cómo construimos infraestructura digital para empresas en crecimiento.",
   alternates: {
     canonical: "/nosotros",
   },
   openGraph: {
-    title: "Nosotros | Ventrion Labs",
+    title: "Nosotros | Ventrion Lab",
     description:
-      "Conoce a Ventrion Labs, nuestro enfoque de trabajo y cómo construimos infraestructura digital para empresas en crecimiento.",
+      "Conoce a Ventrion Lab, nuestro enfoque de trabajo y cómo construimos infraestructura digital para empresas en crecimiento.",
     url: "/nosotros",
   },
 }
@@ -21,13 +21,13 @@ export default function NosotrosPage() {
     <SitePageShell
       eyebrow="Empresa"
       title="Construimos sistemas claros para operaciones que no pueden detenerse"
-      description="Ventrion Labs desarrolla software e infraestructura digital para empresas que necesitan ordenar procesos, ganar visibilidad y sostener crecimiento sin improvisación técnica."
+      description="Ventrion Lab desarrolla software e infraestructura digital para empresas que necesitan ordenar procesos, ganar visibilidad y sostener crecimiento sin improvisación técnica."
       sections={[
         {
           title: "Qué hacemos",
           content: [
             "Diseñamos y construimos sistemas internos, automatizaciones y productos digitales orientados a resolver problemas operativos concretos.",
-            "Trabajamos con alcance claro, prioridades definidas y entregables verificables para que cada proyecto tenga impacto real en la operación.",
+            "Trabajamos con alcance claro, prioridades definidas y entregables verificables para que cada proyecto tenga impacto concreto en la operación.",
           ],
         },
         {
@@ -40,7 +40,7 @@ export default function NosotrosPage() {
         {
           title: "Con quién trabajamos",
           content: [
-            "Nos enfocamos en empresas y equipos que operan en contextos reales: atención presencial, logística, servicios, educación, retail especializado y operaciones con procesos repetibles.",
+            "Nos enfocamos en empresas y equipos con operación diaria exigente: atención presencial, logística, servicios, educación, retail especializado y procesos repetibles.",
             "Cuando la operación exige control, continuidad y claridad, el software deja de ser accesorio y se vuelve infraestructura. Ahí es donde aportamos más valor.",
           ],
         },
