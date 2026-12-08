@@ -12,8 +12,9 @@ import { AnimatedSection } from "@/components/animated-section"
 import { Footer } from "@/components/footer"
 import { getLandingDictionary } from "@/lib/landing-dictionaries"
 import { isLocale, locales, type Locale } from "@/lib/i18n"
+import { getSiteUrl } from "@/lib/site-url"
 
-const siteUrl = (process.env.SITE_URL?.trim() || "http://localhost:3000").replace(/\/$/, "")
+const siteUrl = getSiteUrl()
 
 type PageProps = {
   params: Promise<{ locale: string }>
@@ -41,6 +42,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       languages: {
         "es-CL": "/es-cl",
         en: "/en",
+        "x-default": "/es-cl",
       },
     },
     openGraph: {
@@ -49,10 +51,20 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       url: `${siteUrl}${canonicalPath}`,
       type: "website",
       locale: dict.metadata.ogLocale,
+      images: [
+        {
+          url: `${siteUrl}/og-image.png`,
+          width: 1200,
+          height: 630,
+          alt: "Ventrion Lab",
+        },
+      ],
     },
     twitter: {
+      card: "summary_large_image",
       title: dict.metadata.title,
       description: dict.metadata.description,
+      images: [`${siteUrl}/og-image.png`],
     },
   }
 }
@@ -68,9 +80,10 @@ function buildStructuredData(locale: Locale) {
         "@type": "Organization",
         name: "Ventrion Lab",
         url: siteUrl,
-        logo: `${siteUrl}/ventrionblack.png`,
+        logo: `${siteUrl}/ventrion-mark-black.png`,
         email: "contacto@ventrionlab.cl",
         description: dict.metadata.description,
+        areaServed: "CL",
       },
       {
         "@type": "WebPage",

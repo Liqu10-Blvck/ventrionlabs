@@ -1,10 +1,5 @@
 import type { MetadataRoute } from "next"
-
-function getSiteUrl() {
-  const raw = process.env.SITE_URL
-  if (!raw) return null
-  return raw.replace(/\/$/, "")
-}
+import { getSiteUrl } from "@/lib/site-url"
 
 export default function robots(): MetadataRoute.Robots {
   const siteUrl = getSiteUrl()
@@ -14,9 +9,10 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
+        disallow: ["/api/"],
       },
     ],
-    host: siteUrl ?? undefined,
-    sitemap: siteUrl ? `${siteUrl}/sitemap.xml` : undefined,
+    host: siteUrl,
+    sitemap: `${siteUrl}/sitemap.xml`,
   }
 }

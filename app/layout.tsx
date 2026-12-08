@@ -5,13 +5,8 @@ import { ThemeProvider } from "@/components/theme-provider"
 import { Toaster } from "@/components/ui/toaster"
 import { ScrollToTop } from "@/components/scroll-to-top"
 import { ScrollToTopOnLoad } from "@/components/scroll-to-top-on-load"
+import { getSiteUrl } from "@/lib/site-url"
 import "./globals.css"
-
-function getSiteUrl() {
-  const raw = process.env.SITE_URL?.trim()
-  if (!raw) return "http://localhost:3000"
-  return raw.replace(/\/$/, "")
-}
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" })
 const jetbrainsMono = JetBrains_Mono({
@@ -23,7 +18,7 @@ const siteUrl = getSiteUrl()
 const defaultTitle = "Ventrion Lab | Ingeniería de software, arquitectura y procesos"
 const defaultDescription =
   "Ventrion Lab diseña y construye aplicaciones web y móviles, arquitectura de software y soluciones para ordenar procesos informáticos y operativos en empresas."
-const defaultOgImage = `${siteUrl}/ventrionlabsblack.png`
+const defaultOgImage = `${siteUrl}/og-image.png`
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
