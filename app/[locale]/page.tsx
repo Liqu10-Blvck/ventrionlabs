@@ -53,7 +53,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       locale: dict.metadata.ogLocale,
       images: [
         {
-          url: `${siteUrl}/og-image.png`,
+          url: `${siteUrl}/og-ventrion-lab.png`,
           width: 1200,
           height: 630,
           alt: "Ventrion Lab",
@@ -64,7 +64,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       card: "summary_large_image",
       title: dict.metadata.title,
       description: dict.metadata.description,
-      images: [`${siteUrl}/og-image.png`],
+      images: [`${siteUrl}/og-ventrion-lab.png`],
     },
   }
 }

@@ -18,7 +18,7 @@ const siteUrl = getSiteUrl()
 const defaultTitle = "Ventrion Lab | Ingeniería de software, arquitectura y procesos"
 const defaultDescription =
   "Ventrion Lab diseña y construye aplicaciones web y móviles, arquitectura de software y soluciones para ordenar procesos informáticos y operativos en empresas."
-const defaultOgImage = `${siteUrl}/og-image.png`
+const defaultOgImage = `${siteUrl}/og-ventrion-lab.png`
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
